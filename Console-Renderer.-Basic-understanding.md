@@ -325,38 +325,8 @@ Again: keep this behind `ITerminal` backend.
 - Full redraw each turn is acceptable.  
 - Keep backend simple (`std::cout`) initially.
 
----
 
-## 11. Next upgrades after MVP
-
-1) **Diff rendering** (no flicker)  
-2) **Colors** (ANSI color codes) via glyph attributes  
-3) **FOV shading** (dim explored tiles)  
-4) **Panels** (stats/inventory)  
-5) **Resizable viewport** (camera)  
-6) **Key prompts/help overlay**  
-7) **Localization of HUD strings**
-
-All of these are possible if you keep:
-- Domain logic separate,
-- SymbolSet configurable,
-- Terminal backend abstracted.
-
----
-
-## 12. Checklist for your repo / architecture alignment
-
-- [ ] `ConsoleRenderer` lives in Infrastructure/UI layer.  
-- [ ] Domain does not know about glyphs or terminal.  
-- [ ] RenderModel or RenderFrame is produced by Application.  
-- [ ] Symbol sets are data-driven, with ASCII fallback.  
-- [ ] UTF‑8 output is used, but Windows backend can adapt.  
-- [ ] Map grid uses width=1 glyphs by default.  
-- [ ] Terminal backend can evolve from plain output to ANSI diff.  
-
----
-
-## 13. Quick example of symbol sets (conceptual)
+## 12. Quick example of symbol sets (conceptual)
 
 ### ASCII
 - wall: `#`
